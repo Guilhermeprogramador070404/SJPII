@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="icon.sjpii.png" type="image/x-icon">
+  <title>São João Paulo II</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111;
+      --primary: #c9a646;
+      --secundary:  #000080;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F172A;
+        --text: #f5f5f5;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      text-align: center;
+    }
+
+    p {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* NAV */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.3);
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* HERO COM PARALLAX */
+    .hero {
+      height: 100vh;
+      background: url('imagem SJPII.png') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: white;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.7);
+    }
+
+    /* SEÇÕES */
+    section {
+      padding: 100px 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--secundary);
+    }
+
+    h4 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: var(--secundary);
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 20px;
+    }
+
+    .card, section h2, section p {
+  opacity: 0;
+  transform: translateY(60px) scale(0.98);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      opacity: 0.6;
+    }
+    html {
+  scroll-behavior: smooth;
+}
+
+
+/* CONFIG BASE */
+.titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 30px 0;
+  position: relative;
+  display: inline-block;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+/* LINHA ANIMADA (efeito Apple) */
+.titulo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+
+/* HOVER (animação suave) */
+.titulo:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}
+
+.titulo:hover::after {
+  width: 100%;
+}
+
+/* ===== CORES DOS TÍTULOS ===== */
+
+/* 1. Amor por Jesus Cristo */
+.titulo-jesus {
+  color: #991B1B;
+}
+.titulo-jesus::after {
+  background: #991B1B;
+}
+
+/* 2. Amor por Maria */
+.titulo-maria {
+  color: #1D4ED8;
+}
+.titulo-maria::after {
+  background: #1D4ED8;
+}
+
+/* 3. Eucaristia */
+.titulo-eucaristia {
+  color: #D4AF37;
+}
+.titulo-eucaristia::after {
+  background: #D4AF37;
+}
+
+/* 4. Igreja */
+.titulo-igreja {
+  color: #6B21A8;
+}
+.titulo-igreja::after {
+  background: #6B21A8;
+}
+
+/* 5. Juventude */
+.titulo-juventude {
+  color: #F97316;
+}
+.titulo-juventude::after {
+  background: #F97316;
+}
+
+/* BASE */
+.titulo {
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(10px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ATIVO */
+.titulo.show {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* HOVER */
+.titulo:hover {
+  transform: translateY(-5px) scale(1.02);
+  filter: brightness(1.1);
+}
+
+/* LINHA */
+.titulo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: currentColor;
+  transition: width 0.4s ease;
+}
+
+.titulo:hover::after {
+  width: 100%;
+}
+
+/* TÍTULO PRINCIPAL MAIS IMPACTANTE */
+.titulo-principal {
+  font-size: 3rem;
+  letter-spacing: -1px;
+}
+
+/* SUBTÍTULO */
+.titulo-secundario {
+  font-size: 2.2rem;
+  margin-bottom: 60px;
+  margin-top: 80px;
+}
+
+.titulo-comeco {
+  color: #D4AF37;
+}
+.titulo-comeco::after {
+  background: #D4AF37;
+}
+
+.titulo-canonizacao {
+  color: #22C55E;
+}
+.titulo-canonizacao::after {
+  background: #22C55E;
+}
+
+.titulo-peregrinacao {
+  color: #1E3A8A;
+}
+.titulo-peregrinacao::after {
+  background: #1E3A8A;
+}
+
+.titulo-atentado {
+  color: #B91C1C;
+}
+.titulo-atentado::after {
+  background: #B91C1C;
+}
+
+.titulo-jmj {
+  color: #FACC15;
+}
+.titulo-jmj::after {
+  background: #FACC15;
+}
+
+.titulo-devocao {
+  color: #2563EB;
+}
+.titulo-devocao::after {
+  background: #2563EB;
+}
+
+.titulo-cinco-amores {
+  color: #6B21A8;
+}
+.titulo-cinco-amores::after {
+  background: #6B21A8;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h3 style="color:white;">São João Paulo II</h3>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1 class="titulo titulo-principal">História de São João Paulo II</h1>
+</div>
+
+<!-- HISTÓRIA -->
+
+  <h3 class="titulo titulo-juventude">Juventude</h3>
+  <p>
+Karol Józef Wojtyła nasceu em 18 de maio de 1920, na cidade de Wadowice.
+Era filho de Karol Wojtyła e Emilia Kaczorowska,
+e foi criado em um ambiente simples e profundamente católico.  </p>
+
+  <p>
+    Karol Wojtyła cresceu na pequena cidade de Wadowice, em uma família profundamente católica.
+    Desde cedo, destacou-se nos estudos e era conhecido pelo apelido carinhoso de “Lolek”.
+    Estudava em uma escola pública, onde muitos de seus colegas eram judeus, o que contribuiu para sua futura abertura ao diálogo inter-religioso.
+  </p>
+  <p>
+    Desde pequeno, demonstrava grande sensibilidade para as artes, especialmente o teatro e a literatura.
+    Sua paixão pela cultura e pelo conhecimento cresceu ao longo da juventude, moldando sua inteligência
+    aguçada e seu modo de se comunicar com profundidade e beleza.
+ </p>
+  <p>
+A infância de Karol foi marcada por grandes perdas. Aos oito anos, perdeu sua mãe.
+Pouco tempo depois, faleceu seu irmão mais velho, Edmund, e, aos vinte anos, também perdeu o pai.
+Sozinho no mundo, Karol encontrou no exemplo de fé de seu pai um verdadeiro modelo espiritual,
+que mais tarde descreveria como seu “primeiro seminário”.
+  </p>
+    <p>
+Durante a ocupação nazista, Karol enfrentou as dificuldades da guerra: acordava de madrugada para buscar pão,
+trabalhava como mensageiro e precisava de um “cartão de trabalho” para evitar ser deportado.
+Mesmo nesse cenário hostil, manteve sua vida de oração e discernimento vocacional.
+  </p>
+  <p>
+    Em meio à dor e à destruição provocadas pela Segunda Guerra Mundial, Karol Wojtyła ouviu o chamado de Deus para o sacerdócio.
+    Ele mesmo relatou: “Tudo que posso dizer é que a tragédia da guerra influenciou minha escolha gradual de uma vocação.
+    Ao mesmo tempo, uma luz começava a brilhar cada vez mais forte no fundo de minha mente: o Senhor quer que eu seja padre”.
+  </p>
+  <p>
+Sua formação foi iniciada em segredo, pois os nazistas proibiam a entrada de novos candidatos nos seminários.
+Frequentava a Igreja de Santo Estanislau Kostka, onde conheceu Jan Tyranowski,
+“leigo dotado de uma rica e mística vida de oração”, que o acompanhou espiritualmente e marcou profundamente sua caminhada vocacional.
+  </p>
+  <p>
+Foi ordenado sacerdote no dia 1º de novembro de 1946, na capela do Cardeal Sapieha.
+Desde o início de seu ministério, era reconhecido por sua intensa vida de oração, devoção ao Santíssimo Sacramento
+e atenção pastoral aos jovens, que o chamavam carinhosamente de Wujek (“tio”), devido à sua proximidade e simplicidade.
+</p>
+
+
+<h3 class="titulo titulo-comeco">Começo do Pontificado</h3>
+<p>
+    Eleito Papa em 16 de outubro de 1978, João Paulo II assumiu sua missão com grande coragem. Em sua primeira aparição,
+    rompeu o protocolo e falou diretamente aos fiéis em italiano, conquistando o coração da multidão com sua humildade e carisma. Na Missa inaugural, lançou o apelo que marcaria todo o seu pontificado: “Não tenham medo! Escancarem as portas para Cristo”.
+</p>
+<p>
+Seu pontificado foi o terceiro mais longo da história da Igreja, durando quase 27 anos. João Paulo II foi um papa itinerante, que fez do mundo seu campo de missão, levando a mensagem do Evangelho a povos de todas as culturas. Seu zelo pastoral alcançou não apenas os católicos, mas também os que estavam distantes da fé, sempre com um espírito de diálogo e caridade.
+</p>
+<p>
+Foi também um papa profundamente enraizado na oração e na Eucaristia, que considerava o centro de sua vida diária. Sua espiritualidade mariana se expressava no lema Totus Tuus, consagração total a Nossa Senhora inspirada em São Luís Maria Grignion de Montfort.
+</p>
+<p>
+Ao longo de seu pontificado, enfrentou grandes desafios da Igreja e do mundo moderno, conduzindo o rebanho de Cristo com firmeza, ternura e uma fé inabalável. Seu testemunho de santidade e fidelidade ao Evangelho marcou profundamente o século XX e continua a iluminar os caminhos da Igreja no novo milênio.
+</p>
+
+<h3 class="titulo titulo-canonizacao">Canonizados por São João Paulo II</h3>
+<p>
+Durante seu pontificado, São João Paulo II canonizou 482 santos e beatificou 1.338 pessoas, mais do que todos os papas anteriores desde 1588 juntos, que haviam canonizado 302 santos 5. Seu desejo era apresentar ao mundo exemplos vivos da santidade possível e acessível a todos.
+</p>
+<p>
+Entre os santos mais emblemáticos que elevou aos altares estão Santa Faustina Kowalska, mensageira da Divina Misericórdia; São Maximiliano Kolbe, martirizado em Auschwitz; Edith Stein, mártir da fé e da razão; e São Josemaría Escrivá, fundador do Opus Dei.
+</p>
+<p>
+Com essas canonizações, João Paulo II quis mostrar que, mesmo em tempos sombrios, “a graça prevalece onde o pecado existe em abundância” 6.
+</p>
+
+<h3 class="titulo titulo-peregrinacao">Peregrinação</h3>
+<p>
+    São João Paulo II foi um verdadeiro peregrino do Evangelho. Ao longo de seu pontificado, realizou 104 viagens internacionais, percorreu mais de 1.200.000 quilômetros — mais de três vezes a distância da Terra à Lua — e visitou 129 países, pronunciando mais de três mil discursos ao redor do mundo 7.
+
+Em cada chegada, era costume do Papa ajoelhar-se e beijar o solo do país que o recebia — um gesto de humildade, reverência e amor pelas nações que visitava.
+
+Sua primeira viagem foi ao México, onde se colocou aos pés de Nossa Senhora de Guadalupe e compreendeu que seu ministério papal incluiria uma intensa missão evangelizadora pelos cinco continentes 8. A partir de então, suas viagens se tornaram um sinal visível do seu desejo de encontrar os fiéis onde quer que estivessem, levando-lhes o rosto misericordioso de Cristo.
+
+Dentre os destinos marcantes, destacam-se a visita à sua terra natal, a Polônia — então sob domínio comunista —, às Nações Unidas, à Terra Santa e aos grandes encontros com os jovens nas Jornadas Mundiais da Juventude. Seu último destino internacional foi Lourdes, na França, em 2004, numa peregrinação de fé e entrega já visivelmente marcada pelo sofrimento 9.
+</p>
+<h3 class="titulo titulo-atentado">Atentado a São João Paulo II</h3>
+<p>
+    No dia 13 de maio de 1981, enquanto saudava os fiéis na Praça de São Pedro, João Paulo II foi gravemente ferido por disparos feitos por Mehmet Ali Ağca, um atirador turco. Os tiros atingiram seu abdômen e perfuraram diversos órgãos internos. Imediatamente socorrido, o Papa foi levado ao hospital, onde passou por uma cirurgia de emergência que salvou sua vida 11.
+
+Durante todo o trajeto, rezava com insistência: “Ó Maria, Madonna!” 12. Anos depois, reconheceria a intervenção da Virgem de Fátima como decisiva para sua sobrevivência, afirmando: “Uma mão atirou e outra guiou a bala” 13.
+
+Já recuperado, João Paulo II surpreendeu o mundo ao visitar seu agressor na prisão, em 1983, oferecendo-lhe o perdão de forma pessoal e concreta. O gesto, transmitido ao redor do mundo, tornou-se um poderoso testemunho de misericórdia cristã e de fidelidade ao Evangelho 14.
+
+Menos conhecido, mas igualmente significativo, foi o fato de que, um ano após o atentado, o Papa sofreu uma segunda tentativa de assassinato durante uma visita a Fátima, quando houve uma nova tentativa de atentado com uma baioneta, sem ferimentos. Apesar do ocorrido, manteve-se firme em sua missão, entregando ainda mais sua vida à providência divina 15. Como sinal de sua gratidão, o Papa mandou incrustar a bala que o atingiu na coroa da imagem de Nossa Senhora de Fátima, reconhecendo publicamente que havia sido salvo por sua intercessão.
+</p>
+<h3 class="titulo titulo-jmj">Criação JMJ</h3>
+<p>
+Desde seus primeiros anos como sacerdote, Karol Wojtyła demonstrou uma afinidade especial com os jovens. Levava grupos de estudantes para acampamentos nas montanhas, onde, ao redor da fogueira, rezavam, cantavam e partilhavam experiências de fé 16. Essas iniciativas foram sementes do que mais tarde se tornaria um dos maiores legados de seu pontificado: as Jornadas Mundiais da Juventude.
+
+São João Paulo II via nos jovens não apenas o futuro da Igreja, mas seu presente vivo. Chamava-os de “o consolo e a força do Papa” 17, e desejava envolvê-los diretamente na missão evangelizadora. Assim, em 1985, convocou a primeira Jornada Mundial da Juventude, realizada em Roma.
+O evento cresceu rapidamente, reunindo milhões de jovens em diferentes partes do mundo. Em 1995, em Manila, nas Filipinas, ocorreu aquela que é considerada uma das maiores concentrações humanas já registradas: entre cinco e sete milhões de pessoas participaram da Missa de encerramento da JMJ 18.
+
+Para São João Paulo II, as JMJ eram mais que encontros de massa. Eram verdadeiros “festivais da fé”, momentos de profunda oração, catequese e comunhão eclesial. Por meio delas, despertou milhares de vocações, fortaleceu a identidade cristã de gerações e aproximou a juventude do coração da Igreja.
+</p>
+<h3 class="titulo titulo-devocao">Devoção a Nossa Senhora: TOTUS TUUS</h3>
+<p>
+    A espiritualidade de São João Paulo II estava profundamente enraizada em sua devoção à Virgem Maria. Desde a infância, aprendeu a confiar na proteção da Mãe de Deus, especialmente após a morte precoce de sua mãe biológica. Seu amor filial por Maria foi crescendo ao longo dos anos e tornou-se uma marca indelével de sua vida espiritual.
+
+O lema de seu pontificado, Totus Tuus, foi retirado da obra de São Luís Maria Grignion de Montfort e expressa sua consagração total a Maria: “Sou todo teu, e tudo que é meu é teu” 10. Antes de iniciar qualquer obra, sermão ou escrito, o Papa escrevia essas palavras no topo da página como sinal de entrega e confiança na intercessão mariana 22.
+
+João Paulo II reconhecia em Maria não apenas uma intercessora, mas uma verdadeira guia no caminho até Cristo. Ele dizia: “Eu já estava convencido de que Maria nos conduz a Cristo, mas naquela ocasião comecei também a perceber que Cristo nos conduz a sua Mãe” 23.
+
+Sua devoção se expressava de forma concreta e cotidiana: ele nunca se separava de seu Rosário, que considerava sua oração favorita 24. Rezava-o diversas vezes ao dia, mesmo durante as viagens, reuniões e períodos de enfermidade. A oração do terço era para ele um modo de contemplar Cristo com os olhos de Maria.
+
+Essa espiritualidade mariana não era apenas pessoal, mas também pastoral e teológica. Ao longo de seu pontificado, João Paulo II incentivou a recitação do Rosário, instituiu os Mistérios Luminosos e reforçou o papel de Maria como Mãe da Igreja.
+</p>
+<h3 class="titulo titulo-cinco-amores">Cinco Amores</h3>
+<p>
+    Entre os muitos traços marcantes de sua vida e missão, São João Paulo II cultivava de maneira especial cinco grandes amores: os jovens, o amor humano, a Eucaristia, a Cruz e a Virgem Maria. Cada um desses elementos revela uma dimensão profunda de sua espiritualidade e aponta para sua total entrega a Cristo e à missão da Igreja. A seguir, vamos detalhar melhor cada um desses amores.
+</p>
+<h4 class="titulo titulo-jesus">Amor por Jesus Cristo</h4>
+<p>
+No centro da vida e missão de São João Paulo II estava seu amor profundo por Jesus Cristo. Era um amor vivo, cultivado diariamente na oração e na Eucaristia, que inspirava todas as suas decisões e ações. Ele se entregou inteiramente a Cristo, mesmo nas maiores dores e exigências da missão que lhe foi confiada.
+
+Seu ensinamento e testemunho mostravam que Cristo é o Redentor do homem e a resposta para as inquietações mais profundas do coração humano. Em sua primeira encíclica, Redemptor Hominis, escreveu: “O homem não pode viver sem amor. […] É por isso que Cristo Redentor revela plenamente o homem ao próprio homem” 25.
+
+João Paulo II proclamava que seguir Jesus era um caminho exigente, mas cheio de sentido. Encorajava os fiéis, especialmente os jovens, a não terem medo de abraçar a cruz e viver uma fé autêntica. Sua vida foi uma pregação contínua de que vale a pena dar tudo a Cristo, com fidelidade de um servo e a esperança de um discípulo apaixonado.
+
+<h4 class="titulo titulo-maria">Amor por Maria Santíssima</h4>
+<p>
+Entre os amores mais evidentes e profundos de São João Paulo II estava sua devoção à Virgem Maria. Desde a infância, quando perdeu sua mãe, Karol Wojtyła foi confiado à proteção da Mãe de Deus. Seu pai, em um gesto de fé, levou os filhos em peregrinação a um santuário mariano, dizendo-lhes que Nossa Senhora cuidaria deles 1.
+
+Essa entrega mariana cresceu e amadureceu ao longo dos anos, especialmente a partir da leitura do Tratado da Verdadeira Devoção à Santíssima Virgem, de São Luís Maria Grignion de Montfort. Deste livro, João Paulo II extraiu seu lema papal: Totus Tuus — “Todo Teu”, uma expressão de total consagração a Maria, na certeza de que ela o conduziria sempre mais a Cristo 26.
+
+A relação de João Paulo II com Maria era íntima e constante. Ele começava cada homilia, discurso ou documento ofertando-os à Virgem Maria. Rezava o Rosário diversas vezes ao dia e sempre carregava um consigo. Sua confiança na intercessão da Mãe de Deus era absoluta.
+
+Após o atentado de 1981, João Paulo II atribuiu à proteção de Nossa Senhora de Fátima o fato de ter sobrevivido e ofereceu a bala que o atingiu para ser colocada na coroa da imagem de Nossa Senhora no santuário português. Para ele, Maria estava presente em todos os momentos cruciais de sua vida, acompanhando-o com ternura de mãe e fortaleza de rainha.
+</p>
+
+<h4 class="titulo titulo-eucaristia">Amor pela Eucaristia</h4>
+<p>
+A Eucaristia ocupava o centro da vida espiritual e do ministério de São João Paulo II. Ele mesmo afirmou: “Para mim, a Missa constitui o centro de minha vida e de todos os meus dias” 27. Essa centralidade da presença real de Cristo na Eucaristia permeava todas as suas ações como sacerdote, bispo e papa.
+
+Desde seus primeiros anos de sacerdócio, era comum encontrá-lo prostrado em oração diante do Santíssimo Sacramento, muitas vezes durante toda a noite 28. Durante as celebrações eucarísticas, sua reverência e amor eram visíveis — como quando, segundo um observador, pronunciava cada palavra da consagração com intensidade e devoção, como se fossem novas para ele 29.
+
+Para João Paulo II, a Eucaristia era também o motor de sua missão pastoral e evangelizadora: “A Eucaristia é o segredo de meu dia. Ela dá força e sentido a todas as atividades de serviço para a Igreja e para o mundo inteiro (…)” 30. Mesmo em compromissos diplomáticos e visitas oficiais, ele sempre fazia questão de passar um tempo diante de Jesus Eucarístico, demonstrando que sua vida interior era sustentada por esse encontro.
+
+Ao incentivar os fiéis à adoração e à participação na Santa Missa, João Paulo II buscava reacender na Igreja o amor profundo pelo Mistério da Eucaristia, fonte e ápice da vida cristã.
+</p>
+<h4 class="titulo titulo-igreja">Amor pela Igreja</h4>
+<p>
+O amor de São João Paulo II pela Igreja foi o alicerce de toda a sua missão como pastor universal. Esse amor se expressava não apenas em palavras, mas sobretudo em sua dedicação incansável ao serviço do povo de Deus, ao cuidado com a doutrina e à promoção da santidade.
+
+Desde sua primeira encíclica, Redemptor Hominis, ele anunciava que a Igreja vivia um novo tempo de Advento — tempo de esperança e de preparação para uma nova primavera da evangelização 24. Com profunda consciência de sua missão, São João Paulo II se via chamado a preparar os caminhos do Senhor em um mundo marcado por desafios culturais, sociais e espirituais.
+
+Seu pontificado foi marcado por iniciativas que renovaram a vida da Igreja, como a convocação de sínodos, as reformas do Código de Direito Canônico e do Catecismo da Igreja Católica, e o impulso à nova evangelização. Buscando sempre mostrar ao mundo o rosto materno da Igreja, ele incentivava os fiéis à vivência da santidade no cotidiano, recordando que todos são chamados à perfeição da caridade.
+
+A canonização de 482 santos e a beatificação de 1.338 pessoas foram sinais concretos desse esforço, apresentando ao mundo testemunhos vivos do Evangelho em todas as culturas e estados de vida 5.
+
+João Paulo II amava a Igreja com o coração de um pai, servia-a com a dedicação de um pastor e oferecia por ela sua vida inteira. Inspirou vocações, fortaleceu famílias, animou comunidades e, com sua firmeza e ternura, ajudou milhões a reencontrarem na Igreja um verdadeiro lugar de pertença e comunhão com Deus.
+</p>
+<h4 class="titulo titulo-juventude">Amor pela juventude</h4>
+<p>
+Poucos papas demonstraram tanto afeto e proximidade com os jovens quanto São João Paulo II. Desde os primeiros anos de seu ministério sacerdotal, quando conduzia excursões com estudantes nas montanhas da Polônia, cultivou uma relação de profunda amizade, escuta e confiança com a juventude. Esses momentos de convivência e oração deram origem a uma espiritualidade jovem, alegre e profundamente enraizada em Cristo 16.
+
+Para João Paulo II, os jovens não eram apenas o futuro da Igreja, mas seu presente. Ele reconhecia neles uma sede de verdade, beleza e amor autêntico. Durante seu pontificado, promoveu incansavelmente o diálogo com a juventude, incentivando-os a não terem medo de buscar a santidade e de responder com generosidade à vocação de Deus em suas vidas.
+
+A maior expressão desse amor foi a criação das Jornadas Mundiais da Juventude, que se tornaram grandes encontros de oração, celebração e missão. Milhões de jovens ao redor do mundo foram impactados por suas palavras, seus gestos e sua presença paterna.
+
+Ele acreditava na capacidade dos jovens de transformar o mundo com a força do Evangelho, e por isso os acompanhava com ternura, coragem e esperança.
+</p>
+</section>
+
+<script>
+  const elements = document.querySelectorAll('.card, section h2, section p');
+
+  function reveal() {
+    const trigger = window.innerHeight * 0.85;
+
+    elements.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+
+      if (top < trigger) {
+        el.classList.add('show');
+      } else {
+        el.classList.remove('show'); // anima de novo ao subir
+      }
+    });
+  }
+
+  window.addEventListener('scroll', reveal);
+
+  // ANIMAÇÃO
+const titulos = document.querySelectorAll('.titulo');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    } else {
+      entry.target.classList.remove('show');
+    }
+  });
+}, {
+  threshold: 0.2
+});
+
+titulos.forEach(titulo => {
+  observer.observe(titulo);
+});
+
+</script>
+
+</body>
+</html>
